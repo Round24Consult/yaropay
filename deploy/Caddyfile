@@ -65,3 +65,13 @@
 www.{$SITE_DOMAIN} {
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
+
+# Reaction Studio download server (github.com/Round24Consult/reaction-studio), deployed in
+# /var/www/reaction-studio and published on the docker0 address only.
+react.yaropay.com {
+	reverse_proxy 172.17.0.1:8787
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}
